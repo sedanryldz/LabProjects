@@ -12,10 +12,10 @@ public class LabProject10 {
         JFrame f = new JFrame("Workshop Registration");
         f.setLayout(new BorderLayout(10, 10));
 
-        // 3 Sütunlu Ana Panel (Sol, Orta, Sağ)
+        
         JPanel main_p = new JPanel(new GridLayout(1, 3, 15, 0));
 
-        // --- 1. SÜTUN (Sol Panel) ---
+        // Left Panel
         JPanel left_p = new JPanel(new GridLayout(6, 1, 5, 5));
         JTextField name = new JTextField(12);
         String[] liste = {"", "Robotics: 150TL", "Design: 100TL", "Coding: 120TL"};
@@ -25,10 +25,10 @@ public class LabProject10 {
         left_p.add(name);
         left_p.add(new JLabel("Workshop"));
         left_p.add(box);
-        left_p.add(new JLabel("")); // Alt satırı dengelemek için boş etiket
-        left_p.add(new JLabel("")); // Alt satırı dengelemek için boş etiket
+        left_p.add(new JLabel("")); 
+        left_p.add(new JLabel("")); 
 
-        // --- 2. SÜTUN (Orta Panel) ---
+        // Middle Panel
         JPanel mid_p = new JPanel(new GridLayout(6, 1, 5, 2));
 
         JRadioButton btn1 = new JRadioButton("Morning");
@@ -58,7 +58,7 @@ public class LabProject10 {
         mid_p.add(total);
         mid_p.add(btn_p);
 
-        // --- 3. SÜTUN (Sağ Panel - Özet) ---
+        // Right Panel
         JPanel right_p = new JPanel(new BorderLayout(5, 5));
         JTextArea summaryArea = new JTextArea(6, 15);
         summaryArea.setEditable(false);
@@ -67,12 +67,12 @@ public class LabProject10 {
         right_p.add(new JLabel("Registration summary"), BorderLayout.NORTH);
         right_p.add(pane, BorderLayout.CENTER);
 
-        // 3 sütunu ana panele ekleme
+        
         main_p.add(left_p);
         main_p.add(mid_p);
         main_p.add(right_p);
 
-        // Alt Uyarı Paneli
+        // Warning Panel
         JPanel bottom_p = new JPanel(new FlowLayout(FlowLayout.LEFT));
         JLabel warning = new JLabel(" ");
         warning.setForeground(Color.RED);
@@ -86,7 +86,7 @@ public class LabProject10 {
         f.setResizable(false);
         f.setVisible(true);
 
-        // --- OLAY DİNLEYİCİLERİ (Listeners) ---
+        
         box.addItemListener(e -> {
             int index = box.getSelectedIndex();
             if (index == 0) {
